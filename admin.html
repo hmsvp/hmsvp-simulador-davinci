@@ -1,0 +1,135 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gestão | Simulador Da Vinci</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef3fa,#0b1322);--card:light-dark(#fff,#16213a);--soft:light-dark(#f4f7fc,#101a2f);--ink:light-dark(#1b2b4b,#e6edf9);--muted:light-dark(#5b6b87,#9fb0cc);--line:light-dark(#d5e0ef,#2c3f60);--accent:light-dark(#145799,#91c6ff);--brand:#145799;--brand2:#1b2b4b;
+--ok:light-dark(#2e9e5b,#5bd08a);--warn:light-dark(#d79a00,#f0c14b);--bad:light-dark(#d64545,#ff8484);
+--ok-bg:light-dark(#dcf3e5,#15382a);--ok-fg:light-dark(#146c3a,#8fe3b2);--warn-bg:light-dark(#fff1cc,#3d3212);--warn-fg:light-dark(#8a6100,#f3d27a);--info-bg:light-dark(#dbeafe,#18325c);--info-fg:light-dark(#1d4ed8,#a9c9ff);--bad-bg:light-dark(#fde0e0,#42191d);--bad-fg:light-dark(#a32222,#ffb0b0);--gray-bg:light-dark(#e5e7eb,#2a3447);--gray-fg:light-dark(#4b5563,#b6c0d1);
+--r:12px;--sh:0 1px 2px #1b2b4b14,0 4px 14px #1b2b4b0d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(120deg,var(--brand2),var(--brand));color:#fff;padding:12px 4vw;display:flex;gap:16px;align-items:center;flex-wrap:wrap;box-shadow:0 2px 10px #0004}
+.brand{flex:1;min-width:220px}header h1{margin:0;font-size:20px;letter-spacing:-.01em}header .sub{font-size:13px;opacity:.85}header a{color:#d7e8ff}
+#hdrActions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#who{font-size:13px;text-align:right;line-height:1.3}#who small{opacity:.75}
+main{max-width:1320px;margin:auto;padding:22px 3vw 40px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:18px;box-shadow:var(--sh)}
+h2{color:var(--accent);font-size:18px;margin:0 0 4px}.hint{color:var(--muted);margin:0 0 14px;font-size:14px}
+input,select,button{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--line);min-height:40px}
+input,select{background:var(--card);color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible,dialog:focus-visible{outline:3px solid #408dcc;outline-offset:1px}
+button{cursor:pointer;background:var(--brand);color:#fff;border-color:var(--brand);font-weight:600;transition:background .15s}
+button:hover{background:#0f4579}button:disabled{opacity:.5;cursor:default}
+button.ghost{background:transparent;color:var(--accent);border-color:var(--line)}button.ghost:hover{background:var(--soft)}
+header button{background:#ffffff1f;border-color:#ffffff55;color:#fff}header button:hover{background:#ffffff38}
+label{display:grid;gap:4px;font-size:13px;color:var(--muted);font-weight:600}label input,label select{color:var(--ink);font-weight:400;font-size:15px}
+.row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}.grow{flex:1}
+#login{max-width:400px;margin:7vh auto 0;padding:28px}#login h2{font-size:21px;text-align:center}#login .hint{text-align:center}
+#loginForm{display:grid;gap:14px}#loginForm button{min-height:46px}
+.toast{position:fixed;right:18px;bottom:18px;z-index:50;max-width:min(420px,90vw);padding:12px 16px;border-radius:10px;background:var(--brand2);color:#fff;box-shadow:0 8px 24px #0006;white-space:pre-wrap;border-left:5px solid var(--accent)}
+.toast.ok{border-left-color:var(--ok)}.toast.err{border-left-color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.stats div{border:1px solid var(--line);border-left:4px solid var(--brand);padding:12px 14px;border-radius:10px;font-size:13px;color:var(--muted);background:var(--soft)}
+.stats div.ok{border-left-color:var(--ok)}.stats div.warn{border-left-color:var(--warn)}.stats div.bad{border-left-color:var(--bad)}
+.stats strong{display:block;font-size:29px;line-height:1.2;color:var(--ink)}.stats .wide{grid-column:span 2}.stats .wide strong{font-size:23px;padding-top:4px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
+.tabs button{background:none;color:var(--muted);border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 16px;min-height:44px;white-space:nowrap}
+.tabs button:hover{background:var(--soft)}.tabs button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
+.tabs span{display:inline-block;margin-left:6px;padding:0 8px;border-radius:99px;background:var(--gray-bg);color:var(--gray-fg);font-size:12px}
+.filters{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:14px}
+.filters .push{margin-left:auto}
+.scroll{overflow:auto;max-height:68vh;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:1040px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}tbody tr:last-child td{border-bottom:0}
+thead th{position:sticky;top:0;z-index:1;background:var(--soft);font-size:13px;color:var(--muted);box-shadow:0 1px 0 var(--line)}
+th button{background:transparent;border:0;color:inherit;padding:0;min-height:0;font-weight:700}th button:hover{background:none;color:var(--accent)}
+tbody tr:hover{background:light-dark(#f0f6ff,#1c2a47)}
+.num{text-align:center}.code{font-family:ui-monospace,Consolas,monospace;color:var(--muted);font-size:13px}.name{font-weight:600}.neg{color:var(--bad);font-weight:700}
+.empty{text-align:center;color:var(--muted);padding:28px}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok-fg)}.b-warn{background:var(--warn-bg);color:var(--warn-fg)}.b-info{background:var(--info-bg);color:var(--info-fg)}.b-bad{background:var(--bad-bg);color:var(--bad-fg)}.b-gray{background:var(--gray-bg);color:var(--gray-fg)}
+.bar{display:inline-block;vertical-align:middle;width:90px;height:8px;border-radius:99px;background:var(--gray-bg);overflow:hidden;margin-right:6px}.bar i{display:block;height:100%;background:var(--brand);border-radius:99px}.bar i.full{background:var(--ok)}
+.stats .bar{display:block;width:100%;margin:6px 0 0}
+.acts{display:flex;gap:6px;flex-wrap:nowrap}.acts .view{background:transparent;color:var(--accent);border-color:var(--line)}.acts button{min-height:32px;padding:3px 10px;font-size:13px}
+.acts .go{background:transparent;color:var(--ok);border-color:var(--ok)}.acts .stop{background:transparent;color:var(--bad);border-color:var(--bad)}.acts .pin{background:transparent;color:var(--muted);border-color:var(--line)}
+.acts button:hover{background:var(--soft)}
+.hol{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.hol div{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--soft)}
+.hol div.past{opacity:.55}.hol time{min-width:52px;text-align:center;border-radius:8px;background:var(--brand);color:#fff;padding:5px 0;line-height:1.1}
+.hol time b{display:block;font-size:22px}.hol time small{font-size:12px;text-transform:lowercase}
+[hidden]{display:none!important}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);width:min(420px,92vw);padding:22px;box-shadow:0 20px 50px #0007}
+dialog::backdrop{background:#0009}dialog h2,dialog h3{margin:0 0 6px;color:var(--accent)}dialog p{margin:0 0 14px;color:var(--muted)}
+#dlgI{width:100%;font-size:22px;letter-spacing:.35em;text-align:center}.pinv{font-size:34px;letter-spacing:.3em;font-weight:700;text-align:center;font-family:ui-monospace,Consolas,monospace;margin:12px 0;color:var(--ink)}.pinerr{color:var(--bad);white-space:pre-wrap}.who{font-weight:600;color:var(--ink)}dialog .row{justify-content:flex-end;margin-top:16px}
+@media(max-width:700px){.stats .wide{grid-column:auto}header{position:static}#who{text-align:left}.filters .push{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="brand"><h1>HMSVP · Simulador Da Vinci</h1><div class="sub">Painel administrativo | <a href="index.html">Portal do cirurgião</a></div></div>
+<div id="hdrActions" hidden><div id="who"><span id="whoMail"></span><br><small id="last"></small></div><button id="refresh">Atualizar</button><button id="logout">Sair</button></div></header>
+<main><div id="msg" class="toast" role="status" hidden></div>
+<section class="card" id="login"><h2>Acesso do gestor</h2><p class="hint">Entre com suas credenciais para acompanhar os cirurgiões.</p><form id="loginForm"><label>E-mail<input id="email" type="email" required autocomplete="username"></label><label>Senha<input id="password" type="password" required autocomplete="current-password"></label><button>Entrar</button></form></section>
+<div id="portal" hidden>
+<section class="card"><h2>Acompanhamento geral</h2><p class="hint">Resumo de todos os cirurgiões cadastrados.</p><div id="stats" class="stats"></div></section>
+<div class="tabs" role="tablist"><button role="tab" data-tab="people" aria-selected="true">Cirurgiões<span id="c1"></span></button><button role="tab" data-tab="agenda" aria-selected="false">Agenda geral<span id="c2"></span></button><button role="tab" data-tab="holidays" aria-selected="false">Feriados<span id="c3"></span></button></div>
+<section class="card" id="people"><h2>Evolução por cirurgião</h2><p class="hint">Cada sessão confirmada soma 2h. A meta é de 40h por cirurgião.</p>
+<div class="row filters"><label class="grow">Busca<input id="search" placeholder="Nome ou código" aria-label="Buscar cirurgião"></label><label>Situação<select id="filter" aria-label="Situação"><option value="all">Todos</option><option value="apt">Aptos</option><option value="pending">Online pendente</option><option value="done">Concluídos</option><option value="absent">Com faltas</option><option value="none">Sem sessões ativas</option></select></label><button id="exportPeople" class="ghost push">Exportar CSV (Excel)</button><button id="importPins" class="ghost">Importar PINs privados</button><input id="pinFile" type="file" accept=".csv,text/csv" hidden></div>
+<div class="scroll"><table><thead><tr id="ph"></tr></thead><tbody id="pt"></tbody></table></div></section>
+<section class="card" id="agenda" hidden><h2>Agenda geral e histórico</h2><p class="hint">Filtre por período, situação ou cirurgião.</p>
+<div class="row filters"><label>De<input type="date" id="from"></label><label>Até<input type="date" id="to"></label><label>Situação<select id="status" aria-label="Status"><option value="all">Todos os status</option><option>Agendado</option><option>Aguardando confirmação</option><option>Realizado</option><option>Falta</option><option>Cancelado</option></select></label><label class="grow">Cirurgião<input id="as" placeholder="Nome do cirurgião" aria-label="Filtrar cirurgião"></label><button id="exportAgenda" class="ghost push">Exportar CSV (Excel)</button></div>
+<div class="scroll"><table style="min-width:640px"><thead><tr><th>Data</th><th>Horário</th><th>Cirurgião</th><th>Situação</th><th>Confirmado em</th></tr></thead><tbody id="at"></tbody></table></div></section>
+<section class="card" id="holidays" hidden><h2>Feriados cadastrados</h2><p class="hint">Bloqueios de dia inteiro cadastrados no Supabase. Não alteram reservas existentes.</p><div id="ht" class="hol"></div></section>
+</div></main>
+<dialog id="pinDialog"><h2>PIN individual</h2><p class="who" id="pinPerson"></p><p id="pinError" class="pinerr" role="alert" hidden></p><p id="pinValue" class="pinv" aria-live="polite"></p><p>Informação confidencial. Compartilhe somente com o cirurgião.</p><div class="row"><button id="closePin">Fechar</button></div></dialog>
+<dialog id="dlg"><form method="dialog" id="dlgForm"><h3 id="dlgT"></h3><p id="dlgP"></p><input id="dlgI" inputmode="numeric" maxlength="6" autocomplete="off" hidden aria-label="Novo PIN"><div class="row"><button type="button" class="ghost" id="dlgNo">Cancelar</button><button id="dlgOk">Confirmar</button></div></form></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script>
+const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let db,data=null,sort='name',desc=false,busy=false,tm;
+const fmt=d=>d?d.split('-').reverse().join('/'):'—';const pad=h=>String(h).padStart(2,'0');const dt=t=>t?new Date(t).toLocaleString('pt-BR',{timeZone:'America/Fortaleza'}):'—';
+function msg(t,type){const m=$('msg');clearTimeout(tm);m.textContent=t||'';m.hidden=!t;m.className='toast'+(type?' '+type:'');if(t&&type!=='err')tm=setTimeout(()=>m.hidden=true,6000)}
+function show(on){$('login').hidden=on;$('portal').hidden=!on;$('hdrActions').hidden=!on}
+function ask(title,text,input){return new Promise(res=>{const d=$('dlg'),i=$('dlgI');$('dlgT').textContent=title;$('dlgP').textContent=text;i.hidden=!input;i.value='';let done=v=>{d.close();res(v)};$('dlgNo').onclick=()=>done(null);$('dlgForm').onsubmit=e=>{e.preventDefault();done(input?i.value:true)};d.oncancel=e=>{e.preventDefault();done(null)};d.showModal();if(input)i.focus()})}
+try{db=supabase.createClient(APP_CONFIG.SUPABASE_URL,APP_CONFIG.SUPABASE_ANON_KEY,{auth:{storageKey:'davinci-admin-auth'}})}catch(e){msg('Configuração ausente ou inválida.','err')}
+const rpc=async(n,p={})=>{const r=await db.rpc(n,p);if(r.error)throw Error(r.error.message);return r.data};
+async function load(){if(!db||busy)return;busy=true;$('refresh').disabled=true;try{const {data:s}=await db.auth.getSession();if(!s.session){clearPin();show(false);data=null;return}data=await rpc('admin_data');show(true);msg('');$('whoMail').textContent=s.session.user?.email||'';render();$('last').textContent='Atualizado em '+dt(new Date())}catch(e){clearPin();data=null;show(false);msg(e.message,'err');await db.auth.signOut()}finally{busy=false;$('refresh').disabled=false}}
+$('loginForm').onsubmit=async e=>{e.preventDefault();if(!db)return;const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});$('password').value='';if(error)msg(error.message,'err');else load()};$('logout').onclick=async()=>{clearPin();await db.auth.signOut();data=null;$('pt').innerHTML='';$('at').innerHTML='';show(false);msg('Sessão encerrada.','ok')};$('refresh').onclick=load;
+function summaries(){return data.surgeons.map(s=>{let b=data.bookings.filter(x=>x.code===s.code),n=k=>b.filter(x=>x.status===k).length;return {...s,scheduled:n('Agendado')+n('Aguardando confirmação'),done:n('Realizado'),absent:n('Falta'),cancelled:n('Cancelado')}})}
+const cols=[['code','Código'],['name','Cirurgião'],['apto','Online'],['scheduled','Agendadas'],['done','Confirmadas'],['absent','Faltas'],['hours','Horas'],['remaining','Saldo'],['progress','Evolução']];
+const badge=(t,c)=>`<span class="badge b-${c}">${esc(t)}</span>`;
+const stClass={'Realizado':'ok','Aguardando confirmação':'warn','Agendado':'info','Falta':'bad','Cancelado':'gray'};
+function filtered(){let q=$('search').value.toLowerCase(),f=$('filter').value;return summaries().map(p=>({...p,hours:p.done*2,remaining:Math.max(0,40-p.done*2),progress:p.done*5})).filter(p=>(p.name+' '+p.code).toLowerCase().includes(q)&&(f==='all'||f==='apt'&&p.apto||f==='pending'&&!p.apto||f==='done'&&p.done>=20||f==='absent'&&p.absent||f==='none'&&!p.scheduled)).sort((a,b)=>(desc?-1:1)*(typeof a[sort]==='string'?a[sort].localeCompare(b[sort],'pt-BR'):Number(a[sort])-Number(b[sort])))}
+const numCols=['scheduled','done','absent','hours','remaining'];
+function people(){if(!data)return;$('ph').innerHTML=cols.map(([k,l])=>`<th class="${numCols.includes(k)?'num':''}"><button data-sort="${k}">${l}${sort===k?(desc?' ↓':' ↑'):''}</button></th>`).join('')+'<th>Ações</th>';const rows=filtered();$('pt').innerHTML=rows.length?rows.map(p=>`<tr><td class="code">${esc(p.code)}</td><td class="name">${esc(p.name)}</td><td>${p.apto?badge('Apto','ok'):badge('Pendente','warn')}</td><td class="num">${p.scheduled}</td><td class="num">${p.done}</td><td class="num ${p.absent?'neg':''}">${p.absent}</td><td class="num">${p.hours}h</td><td class="num">${p.remaining}h</td><td><span class="bar"><i class="${p.progress>=100?'full':''}" style="width:${Math.min(100,p.progress)}%"></i></span>${p.progress}%</td><td><div class="acts"><button class="${p.apto?'stop':'go'}" data-apt="${esc(p.code)}" data-val="${!p.apto}">${p.apto?'Bloquear':'Liberar'}</button><button class="view" data-view-pin="${esc(p.code)}">Visualizar PIN</button><button class="pin" data-pin="${esc(p.code)}">Redefinir PIN</button></div></td></tr>`).join(''):'<tr><td class="empty" colspan="10">Nenhum cirurgião encontrado com esses filtros.</td></tr>'}
+function agendaRows(){let names=Object.fromEntries(data.surgeons.map(s=>[s.code,s.name]));return data.bookings.map(b=>({...b,name:names[b.code]||b.code})).filter(b=>(!$('from').value||b.date>=$('from').value)&&(!$('to').value||b.date<=$('to').value)&&($('status').value==='all'||b.status===$('status').value)&&b.name.toLowerCase().includes($('as').value.toLowerCase()))}
+function agenda(){if(!data)return;const r=agendaRows();$('at').innerHTML=r.length?r.map(b=>`<tr><td>${fmt(b.date)}</td><td>${pad(b.hour)}h–${pad(b.hour+2)}h</td><td class="name">${esc(b.name)}</td><td>${badge(b.status,stClass[b.status]||'gray')}</td><td>${esc(dt(b.confirmed_at))}</td></tr>`).join(''):'<tr><td class="empty" colspan="5">Nenhum agendamento encontrado com esses filtros.</td></tr>'}
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+function render(){let p=summaries(),sum=k=>p.reduce((a,x)=>a+x[k],0),h=sum('done')*2,tot=p.length*40;
+$('stats').innerHTML=[['Cirurgiões',p.length,''],['Aptos',p.filter(x=>x.apto).length,'ok'],['Pendentes',p.filter(x=>!x.apto).length,'warn'],['Sessões agendadas',sum('scheduled'),''],['Sessões confirmadas',sum('done'),'ok'],['Faltas',sum('absent'),sum('absent')?'bad':''],['Concluídos',p.filter(x=>x.done>=20).length,'ok']].map(([k,v,c])=>`<div class="${c}">${k}<strong>${v}</strong></div>`).join('')+`<div class="wide">Horas confirmadas<strong>${h}h / ${tot}h</strong><span class="bar"><i style="width:${tot?Math.min(100,h/tot*100):0}%"></i></span></div>`;
+$('c1').textContent=p.length;$('c2').textContent=data.bookings.length;$('c3').textContent=data.holidays.length;people();agenda();
+const today=new Date().toISOString().slice(0,10);$('ht').innerHTML=data.holidays.length?data.holidays.map(h=>{const[y,m,d]=h.day.split('-');return `<div class="${h.day<today?'past':''}"><time datetime="${esc(h.day)}"><b>${d}</b><small>${MES[+m-1]} ${y}</small></time><span>${esc(h.name)}</span></div>`}).join(''):'<p class="empty">Nenhum feriado cadastrado.</p>'}
+for(let id of ['search','filter'])$(id).oninput=people;for(let id of ['from','to','status','as'])$(id).oninput=agenda;
+document.addEventListener('click',async e=>{let b=e.target.closest('button');if(!b||!data)return;if(b.dataset.tab){for(let id of ['people','agenda','holidays'])$(id).hidden=id!==b.dataset.tab;document.querySelectorAll('.tabs button').forEach(t=>t.setAttribute('aria-selected',t===b))}if(b.dataset.sort){desc=sort===b.dataset.sort?!desc:false;sort=b.dataset.sort;people()}try{if(b.dataset.viewPin){await viewPin(b.dataset.viewPin);return}if(b.dataset.apt&&await ask('Alterar aptidão','Deseja alterar a aptidão deste cirurgião?')){await rpc('admin_apto',{p_code:b.dataset.apt,p_apto:b.dataset.val==='true'});await load();msg('Aptidão atualizada.','ok')}if(b.dataset.pin){let p=await ask('Redefinir PIN','Digite o novo PIN de seis dígitos. Envie individualmente ao cirurgião.',true);if(p===null)return;if(!/^\d{6}$/.test(p))throw Error('PIN inválido. Use exatamente seis dígitos.');await rpc('admin_pin',{p_code:b.dataset.pin,p_pin:p});msg('PIN redefinido. Sessões anteriores revogadas.','ok')}}catch(e){msg(e.message,'err')}});
+function csv(name,rows){const safe=v=>{let s=String(v??'');if(/^[\s]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};const u=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(safe).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));let a=document.createElement('a');a.href=u;a.download=name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('exportPeople').onclick=()=>csv('cirurgioes',[cols.map(c=>c[1]),...filtered().map(p=>cols.map(([k])=>k==='apto'?(p.apto?'Apto':'Pendente'):p[k]))]);$('exportAgenda').onclick=()=>csv('agenda',[['Data','Início','Fim','Cirurgião','Situação','Confirmação'],...agendaRows().map(b=>[fmt(b.date),pad(b.hour)+':00',pad(b.hour+2)+':00',b.name,b.status,dt(b.confirmed_at)])]);let pinEpoch=0,pinTimer=null;
+function resetPin(){pinEpoch++;clearTimeout(pinTimer);$('pinValue').textContent='';$('pinPerson').textContent='';$('pinError').textContent='';$('pinError').hidden=true}
+function clearPin(){resetPin();if($('pinDialog').open)$('pinDialog').close()}
+$('closePin').onclick=clearPin;
+$('pinDialog').addEventListener('cancel',e=>{e.preventDefault();clearPin()});
+$('pinDialog').addEventListener('close',()=>{if(!$('pinDialog').open)resetPin()});
+window.addEventListener('pagehide',clearPin);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearPin()});
+async function viewPin(code){
+ if(!data||document.hidden)return;
+ const person=data.surgeons.find(s=>s.code===code);if(!person)return;
+ resetPin();const request=pinEpoch;
+ $('pinPerson').textContent=person.name;$('pinValue').textContent='Consultando…';
+ if(!$('pinDialog').open)$('pinDialog').showModal();
+ try{
+   const value=await rpc('admin_view_pin',{p_code:code});
+   if(request!==pinEpoch||!data||!$('pinDialog').open||document.hidden)return;
+   if(typeof value!=='string'||!/^\d{6}$/.test(value))throw Error('Resposta inesperada do Supabase. Verifique a atualização V0.2.1.');
+   $('pinValue').textContent=value;pinTimer=setTimeout(clearPin,30000);
+ }catch(e){
+   if(request!==pinEpoch||!$('pinDialog').open)return;
+   $('pinValue').textContent='';$('pinError').textContent='Não foi possível consultar o PIN: '+(e.message||'Erro desconhecido.');$('pinError').hidden=false;
+ }
+}
+$('importPins').onclick=async()=>{if(data&&await ask('Importar PINs','Importar o CSV privado original? Os PINs atuais não serão alterados.'))$('pinFile').click()};
+$('pinFile').onchange=async()=>{let file=$('pinFile').files[0];$('pinFile').value='';if(!file||!data)return;let rows=[];try{if(file.size>100000)throw Error('Arquivo muito grande.');let lines=(await file.text()).replace(/^\uFEFF/,'').trim().split(/\r?\n/);let header=lines.shift().split(';');if(header[0]!=='Código'||header[2]!=='PIN')throw Error('Selecione o CSV privado original de PINs.');let seen=new Set();for(let line of lines){if(!line.trim())continue;let fields=line.split(';'),code=fields[0]?.trim(),pin=fields[2]?.trim();if(fields.length!==4||!/^C[0-9]{2}$/.test(code)||!/^\d{6}$/.test(pin)||seen.has(code))throw Error('Formato inválido ou código duplicado no CSV.');seen.add(code);rows.push({code,pin})}if(!rows.length||rows.length>100)throw Error('Quantidade de registros inválida.');$('importPins').disabled=true;let result=await rpc('admin_import_pins',{p_rows:rows});msg('PINs importados: '+result.importados+'. Divergentes ou não encontrados: '+(result.divergentes.join(', ')||'nenhum')+'. Os PINs atuais não foram alterados.','ok')}catch(e){msg(e.message,'err')}finally{rows.length=0;$('importPins').disabled=false}};
+if(db)load();setInterval(()=>{if(data&&!document.hidden)load()},60000);
+</script></body></html>
